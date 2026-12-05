@@ -97,7 +97,10 @@ Vietnamese diacritics intact, and every formula in `hooks.json` carries Vietname
 patterns and an `example_vi` line. Seven formulas are gaming-specific (The Clutch, The Rank Climb,
 The Patch Shift, The Hidden Mechanic, The Challenge Run, Noob vs Pro, The Tier List). The
 Vietnamese word lists and the 12-32 syllable brevity band are reasoned, not measured against real
-Vietnamese hooks the way the English panel was. Tests: `python3 -m unittest discover tests`.
+Vietnamese hooks the way the English panel was. `deadair.py` also cuts Vietnamese filler cues and
+catches Vietnamese retakes, and `chapters.py` drafts Vietnamese chapter titles from two-syllable
+pairs. On gameplay footage, run `deadair.py` with `--floor 4` or more, because silence there is
+usually the game. Tests: `python3 -m unittest discover tests`.
 
 **The formula classifier is about the words, not the result.** When `/yt-viral` says a title used
 The Statistic, that is a judgement about the title you can see, not a claim about why the video got

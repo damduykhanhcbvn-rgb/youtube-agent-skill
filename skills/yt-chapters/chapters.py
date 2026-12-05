@@ -12,8 +12,12 @@ chapters, which is why this checks instead of trusting.
 Boundaries come from the gaps - the pauses you actually took between sections - scored by how long
 the pause was and how much the vocabulary changes across it. It is a first draft you retitle, not a
 summariser.
+
+VIETNAMESE. Every Vietnamese word is one syllable, so single syllables make poor topic words ("con",
+"đánh"). When the transcript is Vietnamese the topic words are pairs of adjacent syllables instead
+("đánh boss", "trang bị"), with Vietnamese stop words dropped.
 """
-import json, os, re, sys
+import json, os, re, sys, unicodedata
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "yt-edit"))
 from deadair import load, parse_ts  # noqa: E402  (same parser, one implementation)
 
@@ -22,8 +26,36 @@ STOP = set("the a an of for to in on and or is are was were be been with this th
            "when where why not no yes do does did just really very like about into over out up down "
            "can could will would should have has had get got make made go going went one two".split())
 
-def keywords(text):
-    return {w for w in re.findall(r"[a-z']{4,}", text.lower()) if w not in STOP}
+STOP_VI = set("và là của có cho với này kia đó thì mà nhưng nên vì để được rồi đã đang sẽ cũng "
+              "rất lắm quá thế vậy như nào gì đâu ai không chưa có một hai ba các những mấy cái con "
+              "người mình tôi tao bạn anh em ae chúng ta họ nó ở trong ngoài trên dưới ra vào lên xuống "
+              "đi lại thôi nhé nha nè à ờ ừ ạ ok oke kiểu nói chung đây đấy thì là khi lúc sau trước "
+              "nữa luôn vẫn còn hết từ tới đến bằng hay hoặc nếu".split())
+# common two-syllable connectives that would otherwise win as "topic" pairs
+STOP_PAIRS_VI = {"bây giờ", "hôm nay", "cuối cùng", "tiếp theo", "đầu tiên", "thứ hai", "thật ra", "thực ra",
+                 "ví dụ", "tại sao", "vì sao", "như vậy", "các bạn", "anh em", "đăng ký", "theo dõi"}
+VI_CHARS = re.compile(r"[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]", re.I)
+
+def nfc(t): return unicodedata.normalize("NFC", t)
+
+def is_vi(text):
+    """Vietnamese when at least one word in ten carries a Vietnamese letter."""
+    w = re.findall(r"[^\W\d_]+", nfc(text))
+    return bool(w) and sum(1 for x in w if VI_CHARS.search(x)) * 10 >= len(w)
+
+def keywords(text, vi=None):
+    text = nfc(text).lower()
+    if vi is None: vi = is_vi(text)
+    if not vi:
+        return {w for w in re.findall(r"(?:[^\W\d_]|'){4,}", text) if w not in STOP}
+    out = set()
+    # pairs never cross punctuation, so "xong. Trang bị" does not become "xong trang"
+    for chunk in re.split(r"[^\w\s]+", text):
+        syl = [w for w in re.findall(r"[^\W\d_]+", chunk)]
+        for a, b in zip(syl, syl[1:]):
+            if a not in STOP_VI and b not in STOP_VI and f"{a} {b}" not in STOP_PAIRS_VI:
+                out.add(f"{a} {b}")
+    return out
 
 def mmss(t):
     t = int(t); h, m, s = t // 3600, (t % 3600) // 60, t % 60
@@ -38,12 +70,13 @@ def main():
     cues = load(a[0])
     if len(cues) < 6: print("too few cues to chapter"); sys.exit(1)
     dur = cues[-1][1]
+    vi = is_vi(" ".join(c[2] for c in cues))
     cand = []
     for i in range(1, len(cues)):
         gap = cues[i][0] - cues[i - 1][1]
-        before = " ".join(c[2] for c in cues[max(0, i - 12):i])
-        after = " ".join(c[2] for c in cues[i:i + 12])
-        kb, ka = keywords(before), keywords(after)
+        before = ". ".join(c[2] for c in cues[max(0, i - 12):i])
+        after = ". ".join(c[2] for c in cues[i:i + 12])
+        kb, ka = keywords(before, vi), keywords(after, vi)
         shift = 1 - (len(kb & ka) / len(kb | ka)) if (kb | ka) else 0
         cand.append((gap * 1.6 + shift * 3.2, cues[i][0], i))
     cand.sort(reverse=True)
@@ -56,10 +89,18 @@ def main():
     chapters = []
     for n, t in enumerate(picked):
         end = picked[n + 1] if n + 1 < len(picked) else dur
-        text = " ".join(c[2] for c in cues if c[0] >= t and c[1] <= end)
-        kw = [w for w in keywords(text)]
-        kw.sort(key=lambda w: -text.lower().count(w))
-        title = " ".join(w.capitalize() for w in kw[:3]) or "Section"
+        text = ". ".join(c[2] for c in cues if c[0] >= t and c[1] <= end)
+        low = nfc(text).lower()
+        kw = sorted(keywords(text, vi), key=lambda w: (-low.count(w), w))
+        if vi:
+            # two pairs, no shared syllable, read as a short Vietnamese draft title
+            pick = []
+            for w in kw:
+                if not any(set(w.split()) & set(p.split()) for p in pick): pick.append(w)
+                if len(pick) == 2: break
+            title = " · ".join(p.capitalize() for p in pick) or "Phần"
+        else:
+            title = " ".join(w.capitalize() for w in kw[:3]) or "Section"
         chapters.append({"start": round(t, 2), "label": mmss(t), "draft_title": title,
                          "seconds": round(end - t, 2)})
     ok = len(chapters) >= 3 and chapters[0]["start"] == 0 and all(c["seconds"] >= MIN for c in chapters)
