@@ -133,6 +133,16 @@ Dùng cho pha chết lãng xẹt, xe nổ tung, hay bị cảnh sát tóm sát n
 - **Shorts:** cắt từ video dài. Mỗi Short giữ đúng một bước hoặc một khoảnh khắc, câu đầu tiên
   được viết lại để đứng một mình.
 - **Chửi thề:** không, đã xác nhận.
+- **Nhãn 18+ và khuyến cáo (bắt buộc trên mọi video và Shorts):**
+  - **Trên màn hình, 3 đến 5 giây đầu:** biểu tượng **18+** ở góc và dòng chữ: "Nội dung trò chơi
+    điện tử dành cho người từ 18 tuổi trở lên. Đây là game, không học theo và làm theo dưới mọi
+    hình thức."
+  - **Đầu mô tả video (dòng đầu tiên):** "⚠️ 18+ | Video game giải trí. Mọi hành động trong video
+    chỉ diễn ra trong trò chơi, không được học theo và làm theo dưới mọi hình thức."
+  - **Shorts:** nhãn 18+ ở góc suốt video, và dòng khuyến cáo ngắn ở đầu mô tả.
+  - **Trong YouTube Studio:** khi đăng, chọn "Không, nội dung này không dành cho trẻ em" và bật
+    giới hạn độ tuổi (18+). Việc này DarkaVN tự làm lúc tải lên; skill chỉ nhắc, không đăng hộ.
+  - Lời khuyến cáo được nói/viết đúng nguyên văn, không biến thành câu đùa.
 - **Thiết bị:** PS5. Giai đoạn đầu ghi hình bằng tính năng có sẵn của PS5. Nếu thấy phức tạp sẽ
   thử capture card; nếu tính năng của PS5 vẫn thuận tiện và đủ chất lượng thì giữ PS5 làm cách
   chính. Script và EDL nên giả định bản ghi từ PS5 (không có lớp facecam, không có overlay riêng).
