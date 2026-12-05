@@ -3,7 +3,7 @@
 Eleven Claude skills that run a YouTube channel. Free, MIT, no signup, no API key, nothing to
 connect.
 
-One of them writes your script off 21 hook formulas and scores the hook before you waste a take on
+One of them writes your script off 28 hook formulas (seven of them for gaming) and scores the hook before you waste a take on
 it. One lints the title and the thumbnail as a single pairing, because writing them separately is
 why half of your click surface says the same thing twice. One reads your audience-retention export
 and tells you the exact second people left and what you were saying when they did. One turns a
@@ -51,7 +51,7 @@ because you have to say the words out loud.
 
 | command | what it does |
 | --- | --- |
-| `/yt-script` | One idea into a script. Five hooks off [21 formulas](skills/yt-script/hooks.json), scored, then the spoken script with the retention beats marked. |
+| `/yt-script` | One idea into a script. Five hooks off [28 formulas](skills/yt-script/hooks.json), scored, then the spoken script with the retention beats marked. |
 | `/yt-package` | Title and thumbnail as one pairing, linted for truncation, duplication and vagueness. |
 | `/yt-edit` | A transcript into an edit decision list: dead air, filler cues, retakes, with timecodes. |
 | `/yt-comment` | The comment section triaged into four piles, then replies in your voice. Says which one to pin. |
@@ -91,6 +91,13 @@ real short-form hooks (the first 15 seconds of auto-captions, top-8 and bottom-8
 five channels). It separates deliberately bad hooks from real ones well. It separates a given
 creator's hits from their own misses barely at all. A low score is a reason to look again; a high
 score is not a promise.
+
+**Vietnamese works, but is not calibrated.** `title.py`, `hookscore.py` and `swipe.py` keep
+Vietnamese diacritics intact, and every formula in `hooks.json` carries Vietnamese `match_vi`
+patterns and an `example_vi` line. Seven formulas are gaming-specific (The Clutch, The Rank Climb,
+The Patch Shift, The Hidden Mechanic, The Challenge Run, Noob vs Pro, The Tier List). The
+Vietnamese word lists and the 12-32 syllable brevity band are reasoned, not measured against real
+Vietnamese hooks the way the English panel was. Tests: `python3 -m unittest discover tests`.
 
 **The formula classifier is about the words, not the result.** When `/yt-viral` says a title used
 The Statistic, that is a judgement about the title you can see, not a claim about why the video got
