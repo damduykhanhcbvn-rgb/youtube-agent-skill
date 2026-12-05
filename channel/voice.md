@@ -3,7 +3,7 @@
 Hồ sơ giọng của kênh **DarkaVN** (https://www.youtube.com/@darkavncb). Mọi skill trong pack này
 đọc file này. Để dùng: copy sang `~/.claude/youtube/voice.md`.
 
-Phần đánh dấu **[cần bổ sung]** hoặc **[xác nhận]** là chỗ DarkaVN chưa trả lời. Skill sẽ hỏi lại thay vì tự bịa.
+Phần đánh dấu **[cần bổ sung]** là chỗ DarkaVN chưa trả lời. Skill sẽ hỏi lại thay vì tự bịa.
 
 ## Kênh nói về gì
 
@@ -41,14 +41,19 @@ là giọng thật, phần trên chỉ là mô tả.
 
 ## Từ mình không dùng
 
-**[cần bổ sung]**. Gợi ý ban đầu, DarkaVN sửa lại cho đúng:
+**Quy tắc số một:** không có bất kỳ câu tục tĩu, chửi thề hay lời lẽ phản cảm nào trong video,
+kể cả nói lái, bíp che hay viết trên màn hình. Kênh có nhiều người xem trẻ tuổi, và DarkaVN không
+muốn ảnh hưởng xấu đến họ. Skill nào viết ra một câu như vậy phải tự bỏ đi.
+
+Những thứ khác cũng tránh:
 
 - Câu mở bài sáo rỗng: "Xin chào tất cả các bạn đã quay trở lại với kênh", "không để các bạn chờ
   lâu nữa".
 - Kêu gọi kiểu công nghiệp: "nhớ like, share, subscribe và bấm chuông thông báo".
 - Giật tít quá đà: "SỐC", "không thể tin nổi", "100% thành công".
 - Từ tiếng Anh chen vô cớ khi đã có từ Việt quen thuộc.
-- Từ tục, chửi thề. Tuyệt đối không dùng (DarkaVN đã xác nhận).
+- Câu xúc phạm, miệt thị người khác (vùng miền, ngoại hình, giới tính), kể cả khi nói đùa.
+- Cổ vũ hành vi bạo lực hay phạm pháp ngoài đời thật. Những gì xảy ra trong game chỉ là game.
 
 ## Từ mình hay dùng
 
