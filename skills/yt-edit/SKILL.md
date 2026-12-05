@@ -27,6 +27,16 @@ track YouTube generates on an unlisted upload all work. Do not guess at timings.
 - **REPEAT** - a sentence restarted. Compared against the last cue that was actually speech, not
   the literal previous cue, because most retakes have an "um" between the two attempts.
 
+## Vietnamese and gameplay
+
+- Vietnamese filler is caught too: a cue that is only "ờ", "ừm", "kiểu", "nói chung là", "đúng không"
+  and the like. A word like "rồi" or "thì" is only cut when it is the whole cue, never out of a
+  sentence.
+- **Gameplay is not dead air.** On a gaming video a gap in the speech is usually the game itself - a
+  fight, a cutscene, a clutch. Run gameplay-heavy footage with a high floor, `--floor 4` or more, so
+  only the real stalls show up, and check every DEAD cut against the footage before applying it.
+  Treat the runtime at the bottom as a speech-only estimate.
+
 ## What it will not do
 
 It does not touch media. It has no opinion about your B-roll. A 40% cut on the report is a 40% cut

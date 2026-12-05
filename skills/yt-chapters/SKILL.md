@@ -30,6 +30,11 @@ vocabulary shifts across them. The titles it emits are the topic words, and they
 chapter called "Thumbnails Titles Packaging" is a placeholder. Rewrite each one as the promise of
 that section, in the user's voice, three to five words.
 
+Vietnamese transcripts get draft titles built from two-syllable pairs ("Đánh boss · Trang bị"),
+because single Vietnamese syllables say nothing on their own. They are still placeholders. On a
+gaming video name each chapter after what the viewer gets there - the boss, the build, the run - not
+the topic words.
+
 Chapters are also a retention diagnostic: if a section cannot be named in five words, it is two
 sections or it is filler.
 
