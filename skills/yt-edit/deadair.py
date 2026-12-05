@@ -6,16 +6,21 @@
 
 Finds three things and prints the cuts as a list you can act on, newest problem first:
   DEAD    gaps between spoken cues longer than the floor
-  FILLER  cues that are only filler ("um", "so yeah", "basically")
+  FILLER  cues that are only filler ("um", "so yeah", "basically", or Vietnamese "ờ", "kiểu", "nói chung")
   REPEAT  a sentence restarted - the second take of the same opening
 
 WHAT IT DOES NOT DO. It does not cut the file. It prints an EDL, the total it would remove, and the
 runtime you would land on, and you apply it in whatever editor you use. Nothing here touches media.
 """
-import json, os, re, sys
+import json, os, re, sys, unicodedata
 
-FILLER_ONLY = re.compile(r"^[\s,.-]*((um+|uh+|er+|ah+|so|okay|ok|right|yeah|like|anyway|basically|"
-                         r"actually|you know|i mean|let me see|hold on)[\s,.-]*)+$", re.I)
+# English and Vietnamese filler. The pattern only fires when the WHOLE cue is filler, so a word like
+# "rồi" or "thì" is never cut out of a real sentence - only a cue that says nothing else.
+FILLER_ONLY = re.compile(r"^[\s,.!?…-]*((um+|uh+|er+|ah+|so|okay|ok|right|yeah|like|anyway|basically|"
+                         r"actually|you know|i mean|let me see|hold on|"
+                         r"ờ+|ừ+m*|ư+m+|ơ+|à+|ạ|ừ|thì|là|kiểu|kiểu như|kiểu là|nói chung|nói chung là|"
+                         r"đúng không|phải không|vậy đó|thế đó|rồi|xong|oke|okela|nhé|nha|nè|"
+                         r"để xem|để mình xem|chờ chút|đợi chút)[\s,.!?…-]*)+$", re.I)
 
 def parse_ts(s):
     s = s.strip().replace(",", ".")
@@ -38,7 +43,10 @@ def load(path):
             cur[2].append(line.strip())
     return [(a, b, " ".join(t)) for a, b, t in cues if t]
 
-def norm(t): return re.sub(r"[^a-z ]", "", t.lower()).split()
+def nfc(t): return unicodedata.normalize("NFC", t)
+
+# Letters in any script, so a Vietnamese restart ("con boss này" twice) is compared whole.
+def norm(t): return re.findall(r"[^\W\d_]+", nfc(t).lower())
 
 def main():
     a = sys.argv[1:]
@@ -51,7 +59,7 @@ def main():
     dur = cues[-1][1]
     cuts = []
     for i, (s, e, t) in enumerate(cues):
-        if FILLER_ONLY.match(t):
+        if FILLER_ONLY.match(nfc(t)):
             cuts.append({"kind": "FILLER", "start": s, "end": e, "why": t.strip()[:48]})
         if i:
             gap = s - cues[i - 1][1]
@@ -62,9 +70,9 @@ def main():
         # A restart is compared against the last cue that was actually SPEECH. Comparing against
         # the literal previous cue misses every retake with an "um" between the two attempts, which
         # is most of them.
-        if t.strip() and not FILLER_ONLY.match(t):
+        if t.strip() and not FILLER_ONLY.match(nfc(t)):
             j = i - 1
-            while j >= 0 and (FILLER_ONLY.match(cues[j][2]) or not cues[j][2].strip()): j -= 1
+            while j >= 0 and (FILLER_ONLY.match(nfc(cues[j][2])) or not cues[j][2].strip()): j -= 1
             if j >= 0:
                 a1, b1 = norm(cues[j][2])[:5], norm(t)[:5]
                 if len(a1) >= 3 and a1 == b1:
