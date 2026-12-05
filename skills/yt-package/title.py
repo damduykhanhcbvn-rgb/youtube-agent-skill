@@ -11,19 +11,41 @@ click surface, and that is the single most common mistake this checks for.
 Length: YouTube truncates around 60 characters on desktop search and around 40 on a mobile home
 feed. Both limits are reported because they are different failures - a desktop truncation loses the
 tail, a mobile one can lose the subject.
+
+Vietnamese titles work: words keep their diacritics ("giờ" stays "giờ", not "gi"), text is
+NFC-normalised so a decomposed "ờ" counts as one character, and the vague-word and filler lists
+carry Vietnamese entries next to the English ones.
 """
-import json, re, sys, os
+import json, re, sys, os, unicodedata
 
 DESKTOP, MOBILE, HARD = 60, 40, 100
 VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","best","powerful",
-         "secret","revolutionary","mindblowing","epic","perfect","complete","everything"}
+         "secret","revolutionary","mindblowing","epic","perfect","complete","everything",
+         # Vietnamese single-syllable hype words
+         "đỉnh","khủng","vãi","siêu","bá","cực","chất","ghê"}
+# Vietnamese hype that only means something as a phrase (a syllable alone is innocent)
+VAGUE_PHRASES = ["bá đạo","đỉnh cao","kinh khủng","tuyệt vời","không thể tin","bí mật","hay nhất",
+                 "cực phẩm","siêu phẩm","đỉnh của chóp","vô đối","hoàn hảo"]
 STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","your","you","my","i",
-        "this","that","it","how","what","why"}
+        "this","that","it","how","what","why",
+        # Vietnamese function words and pronouns
+        "của","cho","và","là","với","trong","này","đó","những","các","một","có","được","khi","thì",
+        "mà","bạn","mình","tôi","tui","anh","em","ae","cách","làm","sao","gì","ai","về","để","đã",
+        "sẽ","đang","rồi","nè","nhé","nha","ở","từ","lên","ra","vào"}
 
-def words(t): return re.findall(r"[a-z0-9']+", t.lower())
+def nfc(t): return unicodedata.normalize("NFC", t)
+
+# [^\W_] is any Unicode letter or digit, so Vietnamese syllables survive whole.
+def words(t): return re.findall(r"[^\W_]+(?:'[^\W_]+)*", nfc(t).lower())
+
+def vague_hits(t):
+    low = nfc(t).lower()
+    phrases = [p for p in VAGUE_PHRASES if re.search(r"(?<!\w)" + re.escape(p) + r"(?!\w)", low)]
+    inside = {w for p in phrases for w in p.split()}   # "bá đạo" already covers "bá"
+    return [w for w in words(low) if w in VAGUE and w not in inside] + phrases
 
 def check(title, thumb=None):
-    t = title.strip()
+    t = nfc(title).strip()
     n = len(t)
     issues, good = [], []
     if n > HARD: issues.append(("length", f"{n} characters - YouTube's hard limit is {HARD}"))
@@ -35,7 +57,7 @@ def check(title, thumb=None):
     caps = [w for w in t.split() if len(w) > 2 and w.isupper()]
     if len(caps) > 2: issues.append(("shouting", f"{len(caps)} all-caps words - two is the ceiling before it reads as spam"))
     elif caps: good.append(f"{len(caps)} all-caps word for emphasis")
-    v = [w for w in words(t) if w in VAGUE]
+    v = vague_hits(t)
     if v: issues.append(("vague", f"{', '.join(sorted(set(v)))} - swap for a number, a name or a date"))
     nums = re.findall(r"\d[\d,.]*%?", t)
     if nums: good.append(f"carries a concrete figure ({', '.join(nums[:3])})")
@@ -69,7 +91,7 @@ def main():
     if "--title" in a:
         rows = [check(a[a.index("--title") + 1], thumb)]
     elif a and os.path.exists(a[0]):
-        rows = [check(l, thumb) for l in open(a[0]).read().splitlines() if l.strip()]
+        rows = [check(l, thumb) for l in open(a[0], encoding="utf-8").read().splitlines() if l.strip()]
     else:
         print(__doc__); sys.exit(1)
     rows.sort(key=lambda r: -r["score"])

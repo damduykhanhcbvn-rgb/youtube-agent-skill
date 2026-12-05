@@ -1,6 +1,6 @@
 {
- "version": "1.0",
- "note": "21 hook formulas for YouTube. A YouTube hook is the first 15 seconds and it does three jobs: confirm the click the title promised, raise a question the viewer cannot close, and prove the payoff exists. A hook that only does the third is a summary and it leaks. Every formula here carries the shape, a worked example, the failure mode, and the patterns hookscore.py classifies transcribed speech against.",
+ "version": "1.1",
+ "note": "28 hook formulas for YouTube - 21 general and 7 for gaming channels. Every formula has English 'match' patterns and Vietnamese 'match_vi' patterns, and both are checked. A YouTube hook is the first 15 seconds and it does three jobs: confirm the click the title promised, raise a question the viewer cannot close, and prove the payoff exists. A hook that only does the third is a summary and it leaks. Every formula here carries the shape, a worked example, the failure mode, and the patterns hookscore.py classifies transcribed speech against.",
  "rules": [
   "Confirm the title in the first sentence. A hook that ignores its own title is why people leave at 0:08.",
   "One idea. A hook carrying two promises keeps neither.",
@@ -19,7 +19,13 @@
     "\\b\\d+(\\.\\d+)?\\s?%",
     "\\b\\d+ (out of|in) \\d+\\b",
     "\\b\\d{2,}(,\\d{3})+\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\b\\d+ (trên|trong) (mỗi )?\\d+\\b",
+    "\\b\\d+(\\.\\d+)? phần trăm\\b",
+    "\\b\\d+(\\.\\d+)?\\s?(triệu|nghìn|ngàn|tỷ)\\b"
+   ],
+   "example_vi": "97% người chơi bỏ con game này trước level 30. Đây là thứ 3% còn lại làm khác."
   },
   {
    "id": "someone-elses-result",
@@ -31,7 +37,13 @@
     "\\bthis (channel|guy|creator|account)\\b",
     "\\bwent from .* to\\b",
     "\\bin (a|one|two|three|\\d+) (week|month|year)s?\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\b(kênh|ông|thằng|streamer|youtuber|người chơi|game thủ) này\\b",
+    "\\btừ \\d[\\d.,]*\\s?\\w* lên \\d",
+    "\\btrong (một|hai|ba|\\d+) (tuần|tháng|năm)\\b"
+   ],
+   "example_vi": "Kênh này đi từ 400 sub lên 200 nghìn trong bảy tháng chỉ với một format. Mình đã mổ xẻ nó."
   },
   {
    "id": "the-mistake",
@@ -43,7 +55,13 @@
     "\\byou('re| are) (probably |still )?(doing|making)\\b",
     "\\bthe (mistake|reason) (everyone|most people|nobody)\\b",
     "\\bstop (doing )?\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\bsai lầm\\b",
+    "\\b(đang|vẫn|hay) (làm|chơi|build|lên đồ) sai\\b",
+    "\\blý do (ai cũng|mọi người|không ai)\\b"
+   ],
+   "example_vi": "Anh em đang lên đồ sai ngay từ phút đầu, và đó là lý do anh em thua giao tranh."
   },
   {
    "id": "contrarian-flip",
@@ -55,7 +73,13 @@
     "\\beveryone (says|thinks|tells you)\\b",
     "\\bis (actually )?wrong\\b",
     "\\bnobody (tells|talks about)\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\b(ai|mọi người) cũng (nói|bảo|nghĩ|khuyên)\\b",
+    "\\b(thật ra|thực ra) (là )?sai\\b",
+    "\\bkhông ai (nói|chỉ|kể|dạy)\\b"
+   ],
+   "example_vi": "Ai cũng bảo tướng này yếu. Mình cầm nó leo 300 sao mùa này."
   },
   {
    "id": "the-reveal",
@@ -67,7 +91,13 @@
     "\\bI('m| am) going to show you\\b",
     "\\bhere('s| is) (the|exactly)\\b",
     "\\bon screen\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\b(mình|tôi|tui|tao) sẽ (chỉ|cho) (bạn|anh em|ae|các bạn|mọi người)\\b",
+    "\\bđây (chính )?là (cách|bảng|build|đội hình)\\b",
+    "\\btrên màn hình\\b"
+   ],
+   "example_vi": "Mình sẽ chỉ anh em đúng bảng ngọc, ngay trên màn hình, mà mình dùng để lên Thách Đấu."
   },
   {
    "id": "the-superlative",
@@ -78,7 +108,12 @@
    "match": [
     "\\bthe (best|worst|fastest|easiest|only)\\b",
     "\\bnumber one\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\b(mạnh|tốt|nhanh|dễ|tệ|rẻ|khó|bá|lỗi) nhất\\b",
+    "\\b(duy nhất|số một|số 1|top 1)\\b"
+   ],
+   "example_vi": "Đây là cách farm vàng nhanh nhất trong bản cập nhật này, nhanh hơn cả cách của pro."
   },
   {
    "id": "the-clock",
@@ -90,7 +125,13 @@
     "\\bin (the next )?\\d+ (seconds|minutes|hours)\\b",
     "\\bby the end of this video\\b",
     "\\bunder \\d+\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\btrong \\d+ (giây|phút|giờ)( tới| nữa)?\\b",
+    "\\b(cuối|hết) video\\b",
+    "\\bdưới \\d+\\b"
+   ],
+   "example_vi": "Trong 5 phút tới anh em sẽ biết cách thoát kèo mọi pha gank."
   },
   {
    "id": "i-tried-it",
@@ -102,7 +143,13 @@
     "\\bI (tried|spent|tested|let|gave)\\b",
     "\\bfor \\d+ (days|weeks|months)\\b",
     "\\bso you don'?t have to\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\b(mình|tôi|tui|tao) (đã )?(thử|dành|test|cày|chơi|nạp)\\b",
+    "\\b(suốt|trong) \\d+ (ngày|tuần|tháng|tiếng)\\b",
+    "\\bđể (bạn|anh em|ae) (khỏi|không) phải\\b"
+   ],
+   "example_vi": "Mình cày con game này 100 tiếng không nạp một đồng nào, để anh em khỏi phải thử."
   },
   {
    "id": "the-question",
@@ -113,7 +160,12 @@
    "match": [
     "^(why|how|what|when|should|can|do|does|is)\\b",
     "\\?\\s*$"
-   ]
+   ],
+   "match_vi": [
+    "^(tại sao|vì sao|làm sao|làm thế nào|có nên|nên|liệu|bao giờ|ai)\\b",
+    "\\b(không|chưa|sao|gì|nào)\\s*\\?\\s*$"
+   ],
+   "example_vi": "Tại sao anh em thắng lane mà vẫn thua cả trận?"
   },
   {
    "id": "the-before-after",
@@ -125,7 +177,13 @@
     "\\bbefore\\b.*\\bafter\\b",
     "\\bthis was\\b.*\\bthis is\\b",
     "\\bused to\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\btrước\\b.*\\bsau\\b",
+    "\\b(ngày xưa|hồi trước|trước đây|từng là)\\b",
+    "\\bgiờ thì\\b"
+   ],
+   "example_vi": "Đây là acc của mình hồi trước. Giờ thì đây. Cùng một tướng, gấp ba tỉ lệ thắng."
   },
   {
    "id": "the-teardown",
@@ -138,7 +196,12 @@
     "\\bteardown\\b",
     "\\banalys(ed|ed|is|e)\\b",
     "\\bI pulled\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\b(phân tích|mổ xẻ|soi kỹ|soi lại)\\b",
+    "\\b(mình|tôi) (đã )?(tổng hợp|gom|xem hết|lấy)\\b"
+   ],
+   "example_vi": "Mình gom 9 video game nhiều view nhất tháng và mổ xẻ xem tiêu đề chúng giống nhau ở đâu."
   },
   {
    "id": "the-stack",
@@ -150,7 +213,12 @@
     "\\b\\w+ (plus|\\+) \\w+\\b",
     "\\bcombine\\b",
     "\\btogether\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\b(combo|kết hợp|phối hợp)\\b",
+    "\\bcùng lúc\\b"
+   ],
+   "example_vi": "Kết hợp bộ đồ này với ngọc này là anh em có một con tướng bất tử đầu game."
   },
   {
    "id": "the-warning",
@@ -163,7 +231,14 @@
     "\\bdon'?t (upload|post|publish|start)\\b",
     "\\bbefore you\\b",
     "\\bstop\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\bđừng\\b",
+    "\\btrước khi\\b",
+    "\\b(dừng|ngừng) (lại|ngay)\\b",
+    "\\bcẩn thận\\b"
+   ],
+   "example_vi": "Đừng nâng cấp thêm vũ khí nào trước khi anh em xem cài đặt này."
   },
   {
    "id": "the-list",
@@ -174,7 +249,12 @@
    "match": [
     "^\\d+ \\w+",
     "\\b(here are|these are) \\d+\\b"
-   ]
+   ],
+   "match_vi": [
+    "^(top )?\\d+ \\w+",
+    "\\b(đây là|dưới đây là|có) \\d+ (cách|mẹo|lý do|điều|thứ|tướng|game)\\b"
+   ],
+   "example_vi": "Top 7 game sinh tồn đáng chơi nhất năm 2026, và con số 1 miễn phí."
   },
   {
    "id": "the-receipt",
@@ -187,7 +267,12 @@
     "\\bscreenshot\\b",
     "\\bproof\\b",
     "\\breceipts?\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\b(bằng chứng|ảnh chụp|minh chứng)\\b",
+    "\\bđây là (acc|tài khoản|rank|kết quả|bảng|lịch sử đấu)\\b"
+   ],
+   "example_vi": "Đây là lịch sử đấu của mình. 20 trận thắng liên tục với đúng một đội hình. Đây là lý do."
   },
   {
    "id": "the-insider",
@@ -199,7 +284,12 @@
     "\\b(nobody|almost nobody|most people) (knows?|opens?|uses?)\\b",
     "\\bhidden\\b",
     "\\bburied\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\b(ít ai|không ai|chưa ai|hầu như không ai|ít người|chẳng ai) (biết|dùng|để ý|nhận ra)\\b",
+    "\\b(ẩn|bị giấu|giấu kín)\\b"
+   ],
+   "example_vi": "Game có hẳn một bảng thống kê ẩn cho từng tướng. Gần như không ai biết để mở."
   },
   {
    "id": "the-impossible",
@@ -212,7 +302,14 @@
     "\\bnever\\b",
     "\\bin one\\b",
     "\\bzero\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\bkhông cần\\b",
+    "\\b(không bao giờ|chưa từng)\\b",
+    "\\b(chỉ )?(một|1) (lần|phát|nốt|đòn)\\b",
+    "\\bkhông (tốn|mất|nạp) (một|1) (đồng|xu)\\b"
+   ],
+   "example_vi": "Anh em có thể lên Kim Cương mà không cần giết một mạng nào. Mình chứng minh ngay đây."
   },
   {
    "id": "the-comparison",
@@ -225,7 +322,13 @@
     "\\bversus\\b",
     "\\bwhich (one )?(is|wins)\\b",
     "\\bsame .* (three|two) ways\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\b(so sánh|đọ)\\b",
+    "\\b(cái|con|thằng|tướng|súng|game) nào (mạnh|hơn|thắng|ngon|đáng)\\b",
+    "\\bcùng (một )?(trận|video|màn|tướng|đội hình) bằng (hai|ba|bốn|\\d+)\\b"
+   ],
+   "example_vi": "Mình chơi cùng một trận bằng ba tướng. Một con thắng 62%, hai con kia thì không."
   },
   {
    "id": "the-origin",
@@ -237,7 +340,13 @@
     "\\bevery (video|post) .* starts\\b",
     "\\bit all (starts|started)\\b",
     "\\bthe (real )?reason\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\blý do (thật sự|thực sự)\\b",
+    "\\bnguồn gốc\\b",
+    "\\bmọi (video|clip|trận) .* (bắt đầu|đều từ)\\b"
+   ],
+   "example_vi": "Mọi video trên kênh này đều bắt đầu từ cùng một file 12 dòng. Nó đây."
   },
   {
    "id": "the-deadline",
@@ -250,7 +359,14 @@
     "\\bis changing\\b",
     "\\bno longer\\b",
     "\\bas of\\b"
-   ]
+   ],
+   "match_vi": [
+    "\\b(tuần|tháng|năm|mùa) (này|sau|tới)\\b",
+    "\\b(sắp|đang) (thay đổi|bị xoá|bị xóa|bị nerf|bị khoá|bị khóa|hết)\\b",
+    "\\bkhông còn\\b",
+    "\\bkể từ\\b"
+   ],
+   "example_vi": "Tướng này sắp bị nerf vào tuần sau. Đây là cách leo rank với nó trước khi quá muộn."
   },
   {
    "id": "the-direct-address",
@@ -262,6 +378,132 @@
     "^if you\\b",
     "\\bfor (anyone|everyone|people) who\\b",
     "\\byou specifically\\b"
+   ],
+   "match_vi": [
+    "^nếu (bạn|anh em|ae|mày|các bạn)\\b",
+    "\\bdành cho (ai|những ai|người|anh em|các bạn)\\b"
+   ],
+   "example_vi": "Nếu anh em đang kẹt ở Bạch Kim, đây là video duy nhất anh em cần tuần này."
+  },
+  {
+   "id": "the-clutch",
+   "name": "The Clutch",
+   "shape": "Open on the play itself - the comeback, the 1vX, the last-HP escape - then rewind to how it was possible.",
+   "example": "1 HP, four of them, and the round is already lost. Watch what this support does next.",
+   "example_vi": "1 máu, một cân bốn, trận gần như đã thua. Xem pha xử lý tiếp theo của thằng support này.",
+   "fails_when": "The play has to be on screen in the first three seconds. Describing a clutch is not a clutch.",
+   "match": [
+    "\\b(clutch|outplay(ed)?|comeback)\\b",
+    "\\b1\\s?v(s)?\\s?[2-5]\\b",
+    "\\b(1|one|last) (hp|health|second|hit)\\b"
+   ],
+   "match_vi": [
+    "\\b(lật kèo|gánh team|gánh còng lưng|pha xử lý|outplay)\\b",
+    "\\b(1|một) cân [2-5]\\b|\\b(1|một) cân (bốn|năm|hai|ba)\\b",
+    "\\b(1|một) (máu|giọt máu)\\b|\\bmáu cuối\\b|\\bgiây cuối\\b"
+   ]
+  },
+  {
+   "id": "the-rank-climb",
+   "name": "The Rank Climb",
+   "shape": "A start rank, an end rank, and the one change that bridged them.",
+   "example": "Gold to Diamond in 40 games with one champion and one build. Here is the build.",
+   "example_vi": "Từ Vàng lên Kim Cương trong 40 trận chỉ với một tướng và một bộ đồ. Bộ đồ đây.",
+   "fails_when": "State the number of games. A climb with no count reads as a lucky streak.",
+   "match": [
+    "\\b(from )?(iron|bronze|silver|gold|platinum|diamond|master|elite|ace) to (diamond|master|grandmaster|challenger|radiant|immortal|conqueror|legend)\\b",
+    "\\b(rank(ed)?|elo|mmr) (up|climb|grind)\\b|\\bclimb(ed|ing)? (to|from)\\b",
+    "\\bin \\d+ (games|matches)\\b"
+   ],
+   "match_vi": [
+    "\\bleo (rank|hạng|sao)\\b",
+    "\\btừ (sắt|đồng|bạc|vàng|bạch kim|kim cương|tinh anh|cao thủ|tân thủ)\\b.*\\blên\\b",
+    "\\blên (thách đấu|cao thủ|đại cao thủ|chiến tướng|chiến thần|huyền thoại|kim cương|cao thủ)\\b|\\btrong \\d+ (trận|game)\\b"
+   ]
+  },
+  {
+   "id": "the-patch",
+   "name": "The Patch Shift",
+   "shape": "A specific change in the latest update, and who wins or loses because of it.",
+   "example": "Patch 14.2 quietly doubled this item's damage. Nobody has noticed yet.",
+   "example_vi": "Bản cập nhật 14.2 âm thầm tăng gấp đôi sát thương món đồ này. Chưa ai để ý cả.",
+   "fails_when": "Name the patch number and the exact change. 'The new meta' with no change named is a summary.",
+   "match": [
+    "\\b(patch|update|hotfix) \\d",
+    "\\b(new )?(meta|season)\\b",
+    "\\b(nerf(ed)?|buff(ed)?)\\b"
+   ],
+   "match_vi": [
+    "\\b(bản cập nhật|cập nhật|bản vá|phiên bản) (mới|\\d)",
+    "\\b(meta|mùa) mới\\b|\\bmeta\\b",
+    "\\b(nerf|buff|bị giảm sức mạnh|được tăng sức mạnh)\\b"
+   ]
+  },
+  {
+   "id": "the-hidden-mechanic",
+   "name": "The Hidden Mechanic",
+   "shape": "A trick, mechanic or bug most players have never used, shown working.",
+   "example": "There is a jump-cancel in this game that 99% of players never use. It saves two seconds every fight.",
+   "example_vi": "Game này có một cơ chế huỷ chiêu mà 99% người chơi chưa từng dùng. Mỗi giao tranh nó cứu anh em hai giây.",
+   "fails_when": "If it is on the first page of every guide it is not hidden. Check before you claim it.",
+   "match": [
+    "\\b(trick|glitch|bug|exploit|easter egg|mechanic|tech)\\b",
+    "\\b(99%|most) (of )?(players|people)\\b"
+   ],
+   "match_vi": [
+    "\\b(mẹo|thủ thuật|bug|lỗi game|cơ chế( ẩn)?|easter egg|trứng phục sinh)\\b",
+    "\\b99% (người chơi|anh em|game thủ|mọi người)\\b"
+   ]
+  },
+  {
+   "id": "the-challenge",
+   "name": "The Challenge Run",
+   "shape": "A self-imposed rule that makes the game harder, stated in one line, with the stake.",
+   "example": "Beating the whole game without taking a single hit. If I die once, I start over.",
+   "example_vi": "Phá đảo cả game mà không được dính một đòn nào. Chết một lần là chơi lại từ đầu.",
+   "fails_when": "The rule must be one sentence and checkable on screen. A rule that needs explaining is not a hook.",
+   "match": [
+    "\\bchallenge\\b",
+    "\\bwithout (using|dying|taking|getting)\\b|\\bbut (i|you) can'?t\\b",
+    "\\b(no hit|hardcore|permadeath|nuzlocke|speedrun|only using)\\b"
+   ],
+   "match_vi": [
+    "\\bthử thách\\b",
+    "\\b(không được|chỉ được|không dùng|chỉ dùng|không chết|không dính)\\b",
+    "\\b(phá đảo|sinh tồn|hardcore|speedrun|chơi lại từ đầu)\\b"
+   ]
+  },
+  {
+   "id": "the-noob-vs-pro",
+   "name": "Noob vs Pro",
+   "shape": "The same situation played two ways, by a beginner and an expert, then what separates them.",
+   "example": "Same hero, same lane: a beginner and a top-100 player. Watch the first 30 seconds.",
+   "example_vi": "Cùng một tướng, cùng một đường: một người mới và một cao thủ top 100. Xem 30 giây đầu.",
+   "fails_when": "The gap must be one visible thing. Ten small differences is a coaching session, not a hook.",
+   "match": [
+    "\\b(noob|newbie|beginner|casual)s?\\b.*\\b(pro|expert|god|top[- ]?\\d+)\\b",
+    "\\bpro players?\\b"
+   ],
+   "match_vi": [
+    "\\b(gà|noob|tân thủ|người mới)\\b.*\\b(pro|cao thủ|thần|top[- ]?\\d+)\\b",
+    "\\b(game thủ chuyên nghiệp|tuyển thủ)\\b"
+   ]
+  },
+  {
+   "id": "the-tier-list",
+   "name": "The Tier List",
+   "shape": "Rank a named set - heroes, weapons, builds - and commit to a top pick in the first line.",
+   "example": "Every weapon in the new season ranked. The S-tier pick is one nobody is building.",
+   "example_vi": "Xếp hạng toàn bộ súng mùa mới. Khẩu hạng S là khẩu chẳng ai dùng.",
+   "fails_when": "Say the top pick early. A tier list that hides its answer until 9:00 bleeds at 1:00.",
+   "match": [
+    "\\btier list\\b|\\b[sa][- ]tier\\b",
+    "\\b(best|strongest|broken|op) (build|champion|hero|weapon|character|deck|loadout|class|team)s?\\b",
+    "\\branked\\b"
+   ],
+   "match_vi": [
+    "\\b(tier list|bảng xếp hạng|xếp hạng)\\b|\\bhạng s\\b",
+    "\\b(tướng|súng|đội hình|build|lối chơi|trang bị|nhân vật|đồ|deck)\\b.*\\b(mạnh nhất|bá nhất|imba|op|hạng s)\\b"
    ]
   }
  ]
