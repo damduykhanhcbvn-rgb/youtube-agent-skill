@@ -48,7 +48,7 @@ là giọng thật, phần trên chỉ là mô tả.
 - Kêu gọi kiểu công nghiệp: "nhớ like, share, subscribe và bấm chuông thông báo".
 - Giật tít quá đà: "SỐC", "không thể tin nổi", "100% thành công".
 - Từ tiếng Anh chen vô cớ khi đã có từ Việt quen thuộc.
-- Từ tục, chửi thề (giọng trầm ấm, chill thì không hợp). **[xác nhận]**
+- Từ tục, chửi thề. Tuyệt đối không dùng (DarkaVN đã xác nhận).
 
 ## Từ mình hay dùng
 
@@ -78,9 +78,34 @@ Không kêu gọi like/subscribe kiểu công nghiệp. Lời nhắc đăng ký 
 3. **Ngắn gọn (cho Shorts):** "Đơn giản vậy thôi. Lưu lại để dùng khi cần, và theo dõi DarkaVN để
    không bị lạc giữa Vice City nhé."
 
-### Câu cửa miệng khi thắng hoặc thua
+### Câu cửa miệng khi THẮNG (tỉnh bơ, ngầu nhưng vẫn chill)
 
-**[cần bổ sung]**
+Dùng cho pha thoát truy nã ngoạn mục, nhiệm vụ khó vừa qua, hay xử lý gọn đối thủ.
+
+- **Câu chủ lực:** "Ở Vice City, bình tĩnh là một loại vũ khí."
+- "Đường phố này dạy ta nhiều thứ, nhưng hôm nay… ta là người đứng lớp."
+- "Mọi thứ đều nằm trong kịch bản, chỉ là hơi tốn đạn một chút."
+- "Hít một hơi thật sâu, nhận tiền, và biến mất trước khi còi hụ vang lên."
+- "Đơn giản như một buổi chiều dạo biển, chỉ khác là có chút khói lửa."
+
+### Câu cửa miệng khi THUA / WASTED / BUSTED (tự trào, sâu lắng, hài ngầm)
+
+Dùng cho pha chết lãng xẹt, xe nổ tung, hay bị cảnh sát tóm sát nút.
+
+- **Câu chủ lực:** "Đôi khi, cách tốt nhất để kết thúc một ngày dài… là nằm xuống ngắm bầu trời
+  xanh."
+- "Kế hoạch thì hoàn hảo, chỉ tiếc là đời không phải lúc nào cũng đọc kịch bản của mình."
+- "Không phải là thua, chỉ là mình đang thử nghiệm xem bệnh viện ở đây phục vụ có tốt không thôi."
+- "Tốc độ không giết chết bạn, nhưng cái cột điện ở góc cua thì có."
+- "Lại một bài học đắt giá nữa… tính bằng tiền viện phí."
+
+### Cách dùng câu cửa miệng
+
+- **Nhịp chậm ở hai chữ cuối:** hạ tông và ngắt nhẹ trước cụm từ cuối để câu có chất điện ảnh.
+  Trong script, đánh dấu chỗ ngắt bằng "…".
+- **Lặp lại có chọn lọc:** 10 đến 15 clip đầu chỉ dùng **câu chủ lực** (một câu khi thắng, một câu
+  khi thua), đặt đúng lúc màn hình hiện "Mission Passed" hoặc "Wasted", để người xem tự nhớ đến
+  DarkaVN. Các câu còn lại để dành cho sau, hoặc khi câu chủ lực không hợp cảnh.
 
 ## Những gì mình không tuyên bố
 
@@ -102,5 +127,7 @@ Không kêu gọi like/subscribe kiểu công nghiệp. Lời nhắc đăng ký 
   dùng câu 3).
 - **Shorts:** cắt từ video dài. Mỗi Short giữ đúng một bước hoặc một khoảnh khắc, câu đầu tiên
   được viết lại để đứng một mình.
-- **Chửi thề:** không. **[xác nhận]**
-- **Thiết bị:** PS5, ghi hình bằng **[cần bổ sung: tính năng ghi của PS5 hay capture card]**.
+- **Chửi thề:** không, đã xác nhận.
+- **Thiết bị:** PS5. Giai đoạn đầu ghi hình bằng tính năng có sẵn của PS5. Nếu thấy phức tạp sẽ
+  thử capture card; nếu tính năng của PS5 vẫn thuận tiện và đủ chất lượng thì giữ PS5 làm cách
+  chính. Script và EDL nên giả định bản ghi từ PS5 (không có lớp facecam, không có overlay riêng).
